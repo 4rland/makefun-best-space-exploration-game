@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>Survey Vanguard — a space exploration game</title>
+    <style>
+      :root { color-scheme: dark; }
+      html, body { margin: 0; padding: 0; height: 100%; background: #05070f; overflow: hidden; }
+      body { display: flex; align-items: center; justify-content: center; }
+      #stage { position: relative; width: 100vw; height: 100vh; }
+      #game {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: #05070f;
+        image-rendering: auto;
+      }
+      #status {
+        position: absolute;
+        left: 50%;
+        bottom: 12px;
+        transform: translateX(-50%);
+        font: 500 12px ui-monospace, monospace;
+        color: #7e8aa6;
+        background: rgba(9,14,26,0.6);
+        padding: 3px 10px;
+        border-radius: 6px;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="game" width="1280" height="720" aria-label="Survey Vanguard space exploration game"></canvas>
+      <div id="status" aria-live="polite">Survey Vanguard</div>
+    </div>
+    <script>
+      // Surface a load or runtime error in the page itself: a silent black screen helps no one.
+      window.addEventListener('error', (event) => {
+        const status = document.getElementById('status');
+        if (status) status.textContent = 'error: ' + (event.message || 'unknown');
+      });
+      window.addEventListener('unhandledrejection', (event) => {
+        const status = document.getElementById('status');
+        if (status) status.textContent = 'error: ' + (event.reason && event.reason.message ? event.reason.message : 'promise');
+      });
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

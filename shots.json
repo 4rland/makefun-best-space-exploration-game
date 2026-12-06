@@ -1,0 +1,7 @@
+{
+  "shots": [
+    { "file": "1-scan.jpg", "query": "?shot=scan&seed=1", "caption": "Holding a survey on an unscanned world: the scan ring fills, fuel and hull hold, the survey log reads." },
+    { "file": "2-sector.jpg", "query": "?shot=sector&seed=1", "caption": "Mid-sector: the ship drifts between worlds worth reaching, the jump gate spins, fuel is the route." },
+    { "file": "3-log.jpg", "query": "?shot=log&seed=1", "caption": "A sector surveyed: the log holds what was found, the gate is close, the charter goes on." }
+  ]
+}

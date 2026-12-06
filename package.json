@@ -1,0 +1,9 @@
+{
+  "name": "makefun-best-space-exploration-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node serve.ts",
+    "handin": "node main.ts"
+  }
+}
